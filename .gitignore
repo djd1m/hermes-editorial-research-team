@@ -6,8 +6,16 @@ __pycache__/
 auth.json
 credentials.json
 runs/
+editorial-run/
 *-receipt.json
 events.jsonl
 stderr.log
 final-response.md
 .DS_Store
+.hermes/
+state.db*
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/

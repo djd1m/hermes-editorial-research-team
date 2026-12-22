@@ -1,16 +1,25 @@
 {
-  "schema_version": 1,
-  "name": "editorial-research",
-  "max_parallel_workers": 3,
-  "checked_at": "2026-12-17",
-  "revalidate_before_use": true,
+  "schema_version": 2,
+  "driver": "guarded-hermes",
+  "routes": {"working": {"mode": "inherit_profile", "fallback": {"mode": "deny"}}},
   "roles": {
-    "A": {"provider": "openai-codex", "model": "gpt-6.2-sol", "reasoning": "high"},
-    "B": {"provider": "openai-codex", "model": "gpt-6.3-astra", "reasoning": "high"},
-    "C": {"provider": "openai-codex", "model": "gpt-6.3-astra", "reasoning": "high"},
-    "R": {"provider": "openai-codex", "model": "gpt-6.3-astra", "reasoning": "high"},
-    "editor": {"provider": "openai-codex", "model": "gpt-6.3-astra", "reasoning": "high"}
+    "researcher": {
+      "route_ref": "working", "task_ref": "presets/tasks/research.md",
+      "required": true, "input_refs": ["brief"], "skills": [],
+      "tool_policy_ref": "text-only", "output_contract": "evidence-v1", "depends_on": []
+    },
+    "reviewer": {
+      "route_ref": "working", "task_ref": "presets/tasks/review.md",
+      "required": true, "input_refs": ["brief", "researcher:evidence"], "skills": [],
+      "tool_policy_ref": "text-only", "output_contract": "review-v1", "depends_on": ["researcher"]
+    }
   },
-  "sequence": [["A", "B", "C"], ["R"], ["editor"]],
-  "publication_authorized": false
+  "limits": {
+    "max_parallel": 1, "campaign_wall_seconds": 900, "attempt_wall_seconds": 300,
+    "max_turns": 20, "max_attempts_per_role": 1, "max_output_bytes_per_role": 65536
+  },
+  "data_policy": {
+    "routes_must_be_owner_approved": true, "provider_transmission": "require-owner-approval",
+    "web_query_egress": "deny", "external_publication": "deny"
+  }
 }

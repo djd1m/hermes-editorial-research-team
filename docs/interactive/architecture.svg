@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 570" role="img" aria-labelledby="title desc">
+<title id="title">Hermes Editorial Research Team — архитектура кандидата</title>
+<desc id="desc">Планировщик и проверка маршрута ведут к текстовому исследователю. Ручная приёмка владельца открывает необязательное ревью. Локальные fixtures не подтверждают live provider; нажмите, чтобы открыть интерактивную схему.</desc>
+<defs><pattern id="grid" width="30" height="30" patternUnits="userSpaceOnUse"><path d="M30 0H0V30" fill="none" stroke="#1c3041" stroke-width="1"/></pattern><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#56d9e7"/></marker></defs>
+<a href="index.html" aria-label="Открыть интерактивную схему локально">
+<rect width="1200" height="570" rx="18" fill="#08121c"/><rect width="1200" height="570" rx="18" fill="url(#grid)"/>
+<g font-family="system-ui, sans-serif"><text x="52" y="60" fill="#f0eee3" font-size="28" font-weight="700">EDITORIAL RESEARCH TEAM</text><text x="52" y="90" fill="#b2c5cf" font-size="16">0.2.0 CANDIDATE  /  LOCAL FIXTURES ≠ LIVE PROVIDER  /  LOCAL VIEW →</text>
+<rect x="42" y="125" width="1116" height="285" rx="16" fill="#0b1722" fill-opacity=".9" stroke="#536c7d" stroke-dasharray="8 7"/>
+<text x="64" y="155" fill="#b2c5cf" font-size="15" letter-spacing="2">TRUSTED PYTHON HOST  ·  TEXT-ONLY MVP</text>
+<g fill="none" stroke="#56d9e7" stroke-width="3" marker-end="url(#arrow)"><path d="M255 248H295"/><path d="M475 248H515"/><path d="M695 248H735"/><path d="M915 248H955"/></g>
+<g fill="#102432" stroke="#506c7d" stroke-width="1.5"><rect x="75" y="205" width="180" height="90" rx="9"/><rect x="295" y="205" width="180" height="90" rx="9"/><rect x="515" y="205" width="180" height="90" rx="9"/><rect x="735" y="205" width="180" height="90" rx="9"/><rect x="955" y="205" width="165" height="90" rx="9"/></g>
+<g fill="#f0eee3" font-size="18" font-weight="650"><text x="92" y="237">PLAN / GATE</text><text x="312" y="237">HERMES</text><text x="532" y="237">RESEARCHER</text><text x="752" y="237">OWNER ACCEPT</text><text x="972" y="237">REVIEWER</text></g>
+<g fill="#a8bac4" font-size="14"><text x="92" y="267">маршрут + digest</text><text x="312" y="267">AIAgent + guard*</text><text x="532" y="267">только текст</text><text x="752" y="267">ручной барьер</text><text x="972" y="267">необязательно</text></g>
+<text x="75" y="345" fill="#b2c5cf" font-size="15">* Локальные fixtures не подтверждают live provider.</text><text x="75" y="375" fill="#b2c5cf" font-size="15">Auth: resolver активного профиля · process_ok ≠ accepted</text>
+<circle cx="70" cy="460" r="6" fill="#56d9e7"/><text x="86" y="466" fill="#d9e1df" font-size="16">Путь задания</text><circle cx="310" cy="460" r="6" fill="#b5e879"/><text x="326" y="466" fill="#d9e1df" font-size="16">Принятый результат</text><circle cx="600" cy="460" r="6" fill="#ef91a4"/><text x="616" y="466" fill="#d9e1df" font-size="16">Блокировка</text>
+<text x="52" y="521" fill="#829aaa" font-size="15">Native delegation / workflow tools / mixed routes — PLANNED, не MVP</text>
+</g></a></svg>

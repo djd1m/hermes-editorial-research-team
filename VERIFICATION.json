@@ -1,0 +1,144 @@
+{
+  "scope": "local recording fixtures through the real Hermes host, not live provider evidence",
+  "cloudru_live_verified": false,
+  "created_at": "2026-12-22T18:40:29.874475+00:00",
+  "checks": {
+    "full_unittest_suite": {
+      "exit_code": 0,
+      "elapsed_seconds": 280.294,
+      "passed": true,
+      "tests_run": 133,
+      "skipped": 0
+    },
+    "root_regression_suite": {
+      "exit_code": 0,
+      "elapsed_seconds": 2.763,
+      "passed": true,
+      "tests_run": 5,
+      "skipped": 0
+    },
+    "stdlib_cli_help": {
+      "exit_code": 0,
+      "elapsed_seconds": 0.262,
+      "passed": true
+    },
+    "stdlib_offline_plan": {
+      "exit_code": 0,
+      "elapsed_seconds": 0.279,
+      "passed": true
+    },
+    "plugin_validate": {
+      "exit_code": 0,
+      "elapsed_seconds": 5.168,
+      "passed": true
+    },
+    "plugin_doctor": {
+      "exit_code": 0,
+      "elapsed_seconds": 3.389,
+      "passed": true
+    }
+  },
+  "source_file_sha256": {
+    ".gitignore": "2a5f08dbe6dbb3012634de1fef0d3c6f7749a183dac04bcfe4da581e57688a5e",
+    "LICENSE": "01fbdaca8e46f75f00841c21e713d9cbff249409e7d4c23ba0694c62ba8817bc",
+    "README.md": "8c4d7c96562d1b357f41fdfca9e4e666c23f9a39f513c8695ac09a2e4f1b9176",
+    "docs/CLI.md": "6a5bb0f986a5bee29a16cb44b9494e0bccf5bef743c9251ac91d504451aae135",
+    "docs/COMPATIBILITY-v2.md": "71d882d29d50760894625798197f504e49cb17acfdd2779cff61e370a8c6e6c2",
+    "docs/DRIVER-FEASIBILITY.md": "029b526b8955dd2d791f6901263791da520e21476544e272315dab1bdcb37497",
+    "docs/INSTALL.md": "c554f29bc971c1e5bd55c418611e149ec4f8e87c2967bccf79a436c67e5c599a",
+    "docs/README-v2.md": "db8da762077642e762684fd45a5b9183a8930efb561f85e1c292ef5cfc71805f",
+    "docs/SECURITY-v2.md": "ab147f2a4a20d75825a008986da97bc49af2ffdfcc3baf9217d311f73514956c",
+    "docs/interactive/architecture.svg": "509038cc0813c8733d27db3f408091b0ee483985723d3947fb72e93000d2853b",
+    "docs/interactive/index.html": "e764e938c712513c5d269576d0fc8385fac47d1f15b8afe676ff77fa6fd5dc9c",
+    "plugin.json": "68b1e8ba217dd33309086a0299702ad20ea0b32a5b3b33b25f1fcc38a6716092",
+    "presets/cloudru.example.json": "bff522be39df3fa851fed494b7e61fda22238f74f06559dddc3dbe51444367f7",
+    "presets/inherit.json": "b286f64291f401631cd8c1bb33b8775a3f6c5eae58c4690b3808bf9dfad92ee1",
+    "presets/tasks/research.md": "99006e6687cccc8457287d04133a4a298e8597a2ac347d25abf4c257f6baa433",
+    "presets/tasks/review.md": "409bef196bd59f9b4d656082a5a67c1e41a7feee58d22075719050dd47db1b5f",
+    "schemas/team-v2.schema.json": "e8960c3588440b8fd7db78452bcf87001984739324cdef49c1efaa3ea1b2a0ae",
+    "scripts/release_verify.py": "8dca8740e4231914b2a0488f7b54cb762764ce440aa3bb82ff567ae338168aa3",
+    "scripts/team_runner.py": "8e2f4f389d343b7ad2f959a6a9c7ab1f0ed9b5b2aba693ac7a64543d74ce75c4",
+    "skills/agent-team-composition/SKILL.md": "33c8f3e1f84c0f77290f01d9b54f8a5ccd388538e25379ed878505b4df6e6a7e",
+    "skills/editorial-team/SKILL.md": "e7b8ec5ecd5ce267962ca1129478b0543d379fbe423ad20c920c22c4a829b789",
+    "team.json": "433b10c1c36caf82100fca7f672b8dd9ec292ade892d013c142204ac2325fadd",
+    "team_runtime/__init__.py": "0dbc42a5a8011e88054b389fa643c3a83eb60d4dfde887c6c3236efedbbed9f2",
+    "team_runtime/cli.py": "e254ae31ca096727449e0293ed89bc8ddd957c0dfde42b9b2ed706c063d88260",
+    "team_runtime/config.py": "ad13a30033840dbec889bc1519d37c37e7f1fd38974ae5c2fda720fe5d576a49",
+    "team_runtime/guard.py": "9c580eb45d3d0a445ae60b6fe26d11a61b01370d9dca7e10704d924aba66138d",
+    "team_runtime/planner.py": "cb6f227b054e40b160575a8ee001b63a4f15febbd862feeb9160d11615eb8aaa",
+    "team_runtime/process.py": "591ba6a1c1b01fd57b2c17403bb7d167543d830bc8e6ec389b5f7f4d75af2410",
+    "team_runtime/supervisor.py": "c77fc495eb14e0a97c17405f63979a762abeb049060b06ac93343832a6deba1d",
+    "team_runtime/worker.py": "8200829db68f2072cfe61d46cd4b2f307275473fde6efc5d22802b092d2d9c6d",
+    "test_runner.py": "cda0e7e9406725fdf83ea049766a62faf3f8d9201868f60e227086dd491b79dc",
+    "tests/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "tests/fixtures/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "tests/fixtures/protocol_worker.py": "3939e32644e9b15bf07f545016066665492e8143a8ccb867f0a0a54751dd1b8c",
+    "tests/integration/__init__.py": "145937c81e1ced1f4c0dec3ac928b9a2b4d821b25cba79b1de5987066446b797",
+    "tests/integration/test_driver_feasibility.py": "29f0c845413bc7d6b4713dfb8a095ee8ae6beb7106c801020c1b5feaa46cd53c",
+    "tests/integration/test_team_e2e.py": "aa55465b61bfd11b255c46dd14280849abbaa9de12b7f94108451865cf244c6b",
+    "tests/test_cli.py": "4efbe536f4d53e2a8d6ab734e800076c5eb93121388433102bf4155bfb7e0f89",
+    "tests/test_config.py": "f5133e4c5317ed94bc9a00dbf40a99e15816fa18668ecbce10b32b47ad19ec5d",
+    "tests/test_distribution.py": "c1947916aa630174275ec56abcd2d646c5c454f8f5fcfafce38d75f32e4c180e",
+    "tests/test_docs.py": "e6802701ad5db4f18bf60fd6be1d60f48acc759c6c2d1999842947c7726fea00",
+    "tests/test_guard.py": "69b811f46415ed01f0d01413164f066557824421f96f94cd8d16f2024e0c7f98",
+    "tests/test_planner.py": "60c17982efc31a008592b1f4d7d18c95801d63387876feb2666410cd124604b9",
+    "tests/test_process.py": "829d78d992aab5fedbd60df7a7f22e0ca2feb2fc81aa3e3ee77b236b26fceb19",
+    "tests/test_release_verify.py": "1449a3f5ad85618fe8fdcb93a98b9ef7f8b7303eb891aa6ed5ab716b2aa60820",
+    "tests/test_supervisor.py": "75283ab8951d852b941cf4215c2e1765a9c860c8de48b734cb571e903ea483ed",
+    "tests/test_worker_protocol.py": "8cd9a209a99354df3cf917dbb9b7f61479e96a9302fa4a37a69f1a1265a93632"
+  },
+  "source_unchanged_during_checks": true,
+  "passed": true,
+  "native_goal_quality_gate": {
+    "passed": true,
+    "gate_exit_code": 0
+  },
+  "independent_review": {
+    "go": true,
+    "scope": "narrow Linux Hermes 0.22.2 d923a5eb text-only candidate; no absolute security claim",
+    "reviewed_files": 47,
+    "source_unchanged": true,
+    "open_blocking_p0_p1": 0,
+    "limits": [
+      "no live provider, production TLS/auth or Cloud.ru evidence",
+      "runtime stamp is not code attestation",
+      "audit hook is not OS sandbox",
+      "wall deadline is not atomic send cancellation or a currency cap"
+    ],
+    "nonblocking_findings": [
+      "legacy unprefixed provider ambiguity under an explicitly approved effective endpoint",
+      "hardlinks for supplied task files",
+      "control characters and duplicate keys in provider response before manual acceptance"
+    ]
+  },
+  "browser": {
+    "passed": true,
+    "scope": "real local browser DOM, not production-provider evidence",
+    "views": [
+      "architecture",
+      "run",
+      "acceptance"
+    ],
+    "keyboard_arrow_enter": true,
+    "mobile_390px_no_horizontal_overflow": true,
+    "external_resources": 0,
+    "javascript_disabled_runtime_tested": false,
+    "source_file_sha256": {
+      "docs/interactive/index.html": "e764e938c712513c5d269576d0fc8385fac47d1f15b8afe676ff77fa6fd5dc9c",
+      "docs/interactive/architecture.svg": "509038cc0813c8733d27db3f408091b0ee483985723d3947fb72e93000d2853b"
+    }
+  },
+  "known_instability": {
+    "earlier_full_suite_passed": false,
+    "same_source_bytes": true,
+    "test": "tests.integration.test_driver_feasibility.Driver.test_text_only",
+    "observed_error": "WORKER_FAILED",
+    "cause": "not isolated",
+    "isolated_rerun": "passed",
+    "additional_stress_runs": 12,
+    "additional_stress_failures": 0,
+    "latest_full_suite_passed": true,
+    "note": "A nonreproduced local fixture failure remains disclosed; this candidate is not a production availability guarantee."
+  },
+  "package_install_evidence": "Recorded separately after packaging; not claimed by this source verification report."
+}
