@@ -1,0 +1,9 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "editorial-research-team",
+  "version": "0.1.0",
+  "description": "A bounded editorial research team with explicit OpenAI model routes, evidence-first handoffs and a separate reviewer. Uses Hermes CLI workers without editing global routing.",
+  "author": {"name": "Local owner and Hermes Agent"},
+  "license": "MIT",
+  "keywords": ["research", "orchestration", "models", "editorial"]
+}

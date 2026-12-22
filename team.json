@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "name": "editorial-research",
+  "max_parallel_workers": 3,
+  "checked_at": "2026-12-17",
+  "revalidate_before_use": true,
+  "roles": {
+    "A": {"provider": "openai-codex", "model": "gpt-6.2-sol", "reasoning": "high"},
+    "B": {"provider": "openai-codex", "model": "gpt-6.3-astra", "reasoning": "high"},
+    "C": {"provider": "openai-codex", "model": "gpt-6.3-astra", "reasoning": "high"},
+    "R": {"provider": "openai-codex", "model": "gpt-6.3-astra", "reasoning": "high"},
+    "editor": {"provider": "openai-codex", "model": "gpt-6.3-astra", "reasoning": "high"}
+  },
+  "sequence": [["A", "B", "C"], ["R"], ["editor"]],
+  "publication_authorized": false
+}
