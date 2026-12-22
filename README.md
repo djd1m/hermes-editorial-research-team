@@ -1,112 +1,21 @@
 # Hermes Editorial Research Team
 
-Portable multi-agent skills and an explicit-route CLI worker runner for [Hermes Agent](https://github.com/NousResearch/hermes-agent).
+0.2.0 release candidate: ограниченный provider-neutral text-only workflow для [Hermes Agent](https://github.com/NousResearch/hermes-agent). Статус local-fixture-verified не означает live-проверку Cloud.ru или другого провайдера; результаты итогового архива — в `VERIFICATION.json`, если он присутствует. Это не GitHub Release.
 
-**Экспериментальный плагин 0.1.0.** Помогает координатору организовать независимое исследование, ревью и редакторский синтез. Не является встроенным delegation-provider, планировщиком или файловым sandbox.
+[![Архитектура MVP: общий маршрут, researcher, ручная приёмка и необязательный reviewer](docs/interactive/architecture.svg)](docs/interactive/index.html)
 
-## Состав
+[Установка и архив](docs/INSTALL.md) · [Документация кандидата](docs/README-v2.md) · [Команды](docs/CLI.md) · [Безопасность](docs/SECURITY-v2.md) · [Совместимость](docs/COMPATIBILITY-v2.md) · [Driver feasibility](docs/DRIVER-FEASIBILITY.md)
 
-- `skills/agent-team-composition/SKILL.md` — общий навык подбора команды: декомпозиция, модели и reasoning по ролям, проверка маршрутов, независимые первые проходы и синтез.
-- `skills/editorial-team/SKILL.md` — специализированный редакционный процесс.
-- `team.json` — датированный пример маршрутов; перед новой кампанией требует проверки.
-- `scripts/team_runner.py` — запускает **одну роль** отдельным Hermes CLI-процессом и сохраняет результаты/receipt.
-- `test_runner.py` — пять локальных unit-тестов без сетевых или LLM-вызовов.
+## Что входит
 
-Координатор запускает A/B/C независимо, затем передаёт их результаты R, затем редактору. Сам runner не обеспечивает порядок, лимит параллельности, восстановление кампании или распределённые locks.
+Один общий утверждённый маршрут, один researcher и необязательный reviewer; reviewer запускается только после ручной hash-bound приёмки результата researcher. Работники получают текст задачи и предоставленные источники, без web/search, terminal, MCP и иных model tools. Bundled skills направляют координатора, но не активируются в worker (`skills=[]`). Это не OS sandbox и не native delegation plugin.
 
-## Требования
+`team.json` и `presets/inherit.json` — v2 примеры наследования сохранённого маршрута профиля, а не текущего временного `/model`. Named custom Chat Completions routes могут работать при выполнении ограничений driver, но универсальная совместимость не заявляется. Codex Responses не поддерживается: Codex default не запустит MVP напрямую. Native delegation, mixed routes и tool-enabled workflows остаются будущей работой.
 
-- Python 3 и рабочий `hermes` в PATH.
-- Hermes с поддержкой portable `plugin.json` и CLI-флагов, используемых в `scripts/team_runner.py`. Перед установкой сверить `hermes plugins --help` и `hermes chat --help` со своей версией.
-- Для реальных запусков — авторизация нужного провайдера и доступ к выбранным моделям. Установка и unit-тесты не требуют LLM-вызовов.
-- Общий навык ссылается на навык `hermes-agent`, который должен быть доступен отдельно; он не включён в этот репозиторий. `research-dialogue` — дополнительный связанный навык, тоже не включён.
+Для offline plan достаточно Python со стандартной библиотекой. Для doctor/run нужен `--hermes-python` с путём к Python установленного Hermes venv; поддерживается только Linux Hermes 0.22.2 release 2026.9.24, commit `d923a5eb487a17c0a68801bba9ef0f56c81040a8`. Проверяйте путь и build своей установки. Неизвестный build блокируется до inference.
 
-Наличие маршрута в preset не доказывает его доступность: отдельно проверить текущий каталог, поддерживаемый effort и успешный вызов на целевом аккаунте. Репозиторий не заявляет совместимость со всеми версиями Hermes и провайдерами.
+Запускайте команды `scripts/team_runner.py` из корня клона: `plan`, `doctor`, `run`, `accept`, `resume`, `status`; точные аргументы и работа с общим brief описаны в [CLI](docs/CLI.md). `plan_digest` offline-плана не является разрешением на запуск: владелец отдельно утверждает `approval_digest` из doctor и передачу данных провайдеру. `process_ok` не заменяет проверку содержания и ручное принятие.
 
-## Установка
+Статичное SVG-превью ссылается на автономную HTML-схему; скачайте и откройте её локально, поскольку GitHub не исполняет HTML из README. Визуальный язык вдохновлён [tailscale-codex-bootstrap](https://github.com/djd1m/tailscale-codex-bootstrap).
 
-Сначала просмотреть код. Для Hermes с соответствующим CLI:
-
-```sh
-hermes plugins install djd1m/hermes-editorial-research-team --no-enable
-hermes plugins enable editorial-research-team
-```
-
-Для воспроизводимой установки добавить `--ref` с полным 40-символьным SHA проверенного коммита. Это custom/unreviewed источник, а не запись официального каталога Hermes.
-
-После установки начать новую сессию или выполнить `/reset`, затем проверить обнаружение обоих skills. Плагин не добавляет новых tools и не изменяет реализацию `delegate_task`.
-
-При работе с несколькими профилями устанавливать только в выбранный активный профиль. Не копировать конфигурацию, OAuth-токены или память другого агента.
-
-## Локальная проверка
-
-В корне клона:
-
-```sh
-python -m unittest discover -s . -p 'test_*.py' -v
-hermes plugins validate . --json
-hermes plugins doctor . --ci
-python scripts/team_runner.py --help
-```
-
-`validate`/`doctor` проверяют локальную упаковку/загрузку, а не доступность моделей или качество исследования.
-
-## Использование
-
-Подготовить `prompt.md` с задачей, границами доступа, источниками и ожидаемым артефактом. При запуске из корня клона:
-
-```sh
-# Только dry-run: вывод маршрута и команды, без вызова модели.
-python scripts/team_runner.py --role A --prompt prompt.md --output runs/A
-
-# Реальный запуск; может расходовать квоту провайдера.
-python scripts/team_runner.py --role A --prompt prompt.md --output runs/A --budget 900 --run
-```
-
-Использовать отдельные prompt-файлы и новые output-каталоги для каждой роли и попытки: существующие файлы результата runner может перезаписать. `--budget` — временной бюджет в секундах, **не денежный лимит**.
-
-Каждый реальный запуск сохраняет:
-
-- `events.jsonl` — поток событий CLI;
-- `stderr.log`;
-- `final-response.md`;
-- `run-receipt.json` — запрошенный маршрут, PID, session ID при наличии, exit code и доступные метаданные.
-
-`completed` требует exit 0 процесса и result-события, непустого текста и совпадения startup model. Это не приёмка исследования: файлы, ссылки, цитаты и важные утверждения проверяет координатор отдельно. Startup model — локальная метадата CLI, не независимое доказательство модели upstream-ответа.
-
-## Preset: пример, не универсальная рекомендация
-
-`team.json` содержит срез с отметкой `2026-12-17`:
-
-| Роль | Провайдер | Модель | Reasoning |
-|---|---|---|---|
-| A: агентный UX и память | openai-codex | gpt-6.2-sol | high |
-| B: evaluator/decision models | openai-codex | gpt-6.3-astra | high |
-| C: contracts/ADR/CI | openai-codex | gpt-6.3-astra | high |
-| R: ревью A/B/C | openai-codex | gpt-6.3-astra | high |
-| editor: финальный синтез | openai-codex | gpt-6.3-astra | high |
-
-Идентификаторы сохранены из исходного preset. Их текущая публичная доступность и пригодность для чужого аккаунта не гарантируются. Проверить и согласовать `team.json` под свою задачу; не использовать отсутствующие маршруты и не подменять их молча. Все роли используют одного провайдера: это не межпровайдерная независимость и не доказательство независимости ошибок.
-
-## Безопасность и ограничения
-
-- Исходные ключи, настройки профиля, память и переписка не публикуются.
-- В runner нет `shell=True` или `--yolo`; он не устанавливает пакеты и не выполняет Git push или публикацию сам по себе. Однако запущенный worker имеет инструменты и может менять файлы: задавать полномочия явно.
-- Ограничение toolsets и промпт **не создают файловый sandbox**. Для недоверенных задач нужна отдельная изоляция.
-- `--ignore-user-config` отключает пользовательские настройки конкретного worker-процесса, включая унаследованные fallback-настройки в поддерживающей это версии. Worker также теряет другие пользовательские настройки. Проверить effective route и последствия для своей среды; глобальный config runner не меняет.
-- Каталоги `runs/` и логи могут содержать приватные промпты, ответы и данные. Не коммитить их; `.gitignore` — защита от случайного добавления, не DLP.
-- Нет возобновления прерванных кампаний и надёжного supervisor для нескольких координаторов. Timeout относится к запущенному CLI-процессу; не следует считать его гарантированным завершением всех потомков.
-- Публикация исследования, облачные операции и иные внешние изменения требуют отдельного разрешения владельца задачи.
-
-## Проверки первой публичной версии
-
-При подготовке исходной копии выполнены пять unit-тестов, `hermes plugins validate` и `hermes plugins doctor --ci`. Это локальная проверка; новые LLM-вызовы и полная редакционная кампания для публикации не запускались.
-
-## Документация и лицензия
-
-- [Hermes plugins](https://hermes-agent.nousresearch.com/docs/user-guide/features/plugins)
-- [OpenAI model selection](https://developers.openai.com/api/docs/guides/model-selection)
-- [Codex models](https://developers.openai.com/codex/models)
-- [Production multi-agent research lessons](https://www.anthropic.com/engineering/multi-agent-research-system)
-
-MIT — см. [LICENSE](LICENSE).
+Лицензия: [MIT](LICENSE).

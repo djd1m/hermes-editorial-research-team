@@ -1,0 +1,43 @@
+{
+  "schema_version": 2,
+  "driver": "guarded-hermes",
+  "routes": {
+    "working": {"mode": "inherit_profile", "fallback": {"mode": "deny"}}
+  },
+  "roles": {
+    "researcher": {
+      "route_ref": "working",
+      "task_ref": "tasks/research.md",
+      "required": true,
+      "input_refs": ["brief"],
+      "skills": [],
+      "tool_policy_ref": "text-only",
+      "output_contract": "evidence-v1",
+      "depends_on": []
+    },
+    "reviewer": {
+      "route_ref": "working",
+      "task_ref": "tasks/review.md",
+      "required": true,
+      "input_refs": ["brief", "researcher:evidence"],
+      "skills": [],
+      "tool_policy_ref": "text-only",
+      "output_contract": "review-v1",
+      "depends_on": ["researcher"]
+    }
+  },
+  "limits": {
+    "max_parallel": 1,
+    "campaign_wall_seconds": 900,
+    "attempt_wall_seconds": 300,
+    "max_turns": 20,
+    "max_attempts_per_role": 1,
+    "max_output_bytes_per_role": 65536
+  },
+  "data_policy": {
+    "routes_must_be_owner_approved": true,
+    "provider_transmission": "require-owner-approval",
+    "web_query_egress": "deny",
+    "external_publication": "deny"
+  }
+}

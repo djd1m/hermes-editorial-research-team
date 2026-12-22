@@ -1,0 +1,111 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Guarded Hermes team configuration v2 (text-only MVP)",
+  "$comment": "The stdlib loader is authoritative. Duplicate keys, exact integer syntax, cross-role references, exactly one researcher, relative file containment/no symlinks, and attempt <= campaign wall time are checked by the runtime. No profile or credentials belong here.",
+  "type": "object",
+  "required": ["schema_version", "driver", "routes", "roles", "limits", "data_policy"],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {"type": "integer", "const": 2},
+    "driver": {"const": "guarded-hermes"},
+    "routes": {
+      "type": "object", "minProperties": 1, "maxProperties": 1,
+      "propertyNames": {"$ref": "#/$defs/id"},
+      "additionalProperties": {"$ref": "#/$defs/route"}
+    },
+    "roles": {
+      "type": "object", "minProperties": 1, "maxProperties": 2,
+      "propertyNames": {"$ref": "#/$defs/id"},
+      "additionalProperties": {"$ref": "#/$defs/role"}
+    },
+    "limits": {
+      "type": "object", "additionalProperties": false,
+      "required": ["max_parallel", "campaign_wall_seconds", "attempt_wall_seconds", "max_turns", "max_attempts_per_role", "max_output_bytes_per_role"],
+      "properties": {
+        "max_parallel": {"type": "integer", "const": 1},
+        "campaign_wall_seconds": {"type": "integer", "minimum": 1, "maximum": 3600},
+        "attempt_wall_seconds": {"type": "integer", "minimum": 1, "maximum": 3600},
+        "max_turns": {"type": "integer", "minimum": 1, "maximum": 100},
+        "max_attempts_per_role": {"type": "integer", "const": 1},
+        "max_output_bytes_per_role": {"type": "integer", "minimum": 1, "maximum": 1048576}
+      }
+    },
+    "data_policy": {
+      "type": "object", "additionalProperties": false,
+      "required": ["routes_must_be_owner_approved", "provider_transmission", "web_query_egress", "external_publication"],
+      "properties": {
+        "routes_must_be_owner_approved": {"const": true},
+        "provider_transmission": {"const": "require-owner-approval"},
+        "web_query_egress": {"const": "deny"},
+        "external_publication": {"const": "deny"}
+      }
+    }
+  },
+  "$defs": {
+    "id": {"type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$"},
+    "route": {
+      "type": "object", "additionalProperties": false,
+      "required": ["mode", "fallback"],
+      "properties": {
+        "mode": {"enum": ["inherit_profile", "named"]},
+        "provider_ref": {
+          "type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9_.: -]{0,127}$",
+          "not": {"pattern": "(^([aA][uU][tT][oO]|[cC][uU][sS][tT][oO][mM])$)| $"}
+        },
+        "model": {
+          "type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:/@+\\-]{0,255}$",
+          "not": {"pattern": "^(?:[aA][uU][tT][oO]$|[mM][oO][aA]:)"}
+        },
+        "expected_base_url": {
+          "description": "HTTP(S) endpoint assertion only; no userinfo, query or fragment. The loader additionally parses the authority and port.",
+          "type": "string", "maxLength": 2048,
+          "pattern": "^[hH][tT][tT][pP][sS]?://(?:[A-Za-z0-9._-]+|\\[[0-9A-Fa-f:.]+\\])(?::[0-9]+)?(/[A-Za-z0-9._~:/!$&'()*+,;=%\\[\\]@\\-]*)?$"
+        },
+        "expected_api_mode": {"const": "chat_completions"},
+        "reasoning": {"$ref": "#/$defs/reasoning"},
+        "fallback": {
+          "type": "object", "additionalProperties": false, "required": ["mode"],
+          "properties": {"mode": {"const": "deny"}}
+        }
+      },
+      "if": {"properties": {"mode": {"const": "named"}}},
+      "then": {"required": ["provider_ref", "model", "expected_base_url", "expected_api_mode"]},
+      "else": {"properties": {"provider_ref": false, "model": false, "expected_base_url": false, "expected_api_mode": false}}
+    },
+    "reasoning": {
+      "type": "object", "additionalProperties": false, "required": ["mode"],
+      "default": {"mode": "inherit"},
+      "properties": {
+        "mode": {"enum": ["inherit", "omit", "disabled", "effort"]},
+        "value": {"enum": ["minimal", "low", "medium", "high", "xhigh"]}
+      },
+      "if": {"properties": {"mode": {"const": "effort"}}},
+      "then": {"required": ["value"]},
+      "else": {"properties": {"value": false}}
+    },
+    "role": {
+      "type": "object", "additionalProperties": false,
+      "required": ["route_ref", "task_ref", "required", "input_refs", "skills", "tool_policy_ref", "output_contract", "depends_on"],
+      "properties": {
+        "route_ref": {"$ref": "#/$defs/id"},
+        "task_ref": {
+          "description": "UTF-8 task file relative to the config directory. Absolute paths, dot/traversal components and symlinks are not supported.",
+          "type": "string", "minLength": 1, "maxLength": 1024,
+          "pattern": "^(?!.*(?:^|/)\\.{1,2}(?:/|$))[^/\\\\:<>\\u0000-\\u001f\\u007f-\\u009f]+(?:/[^/\\\\:<>\\u0000-\\u001f\\u007f-\\u009f]+)*$"
+        },
+        "required": {"const": true},
+        "input_refs": {
+          "type": "array", "uniqueItems": true, "maxItems": 2,
+          "items": {"type": "string", "pattern": "^(?:brief|[A-Za-z0-9][A-Za-z0-9_-]{0,63}:evidence)$"}
+        },
+        "skills": {"type": "array", "maxItems": 0},
+        "tool_policy_ref": {"const": "text-only"},
+        "output_contract": {"enum": ["evidence-v1", "review-v1"]},
+        "depends_on": {"type": "array", "maxItems": 1, "items": {"$ref": "#/$defs/id"}}
+      },
+      "if": {"properties": {"output_contract": {"const": "evidence-v1"}}},
+      "then": {"properties": {"depends_on": {"maxItems": 0}, "input_refs": {"items": {"const": "brief"}}}},
+      "else": {"properties": {"depends_on": {"minItems": 1}}}
+    }
+  }
+}
